@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Offline Text to Audio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="bs.min.css" rel="stylesheet" />
+
+  <style>
+    /* Base light mode styles */
+    body {
+      background-color: #f8f9fa;
+      color: #212529;
+    }
+
+    .card {
+      background-color: #fff;
+      border-color: #dee2e6;
+    }
+
+    .form-label,
+    label {
+      color: #212529;
+    }
+
+    textarea.form-control,
+    input.form-control,
+    select.form-select,
+    input.form-range {
+      background-color: #fff;
+      color: #212529;
+      border: 1px solid #ced4da;
+    }
+
+    input.form-range:focus,
+    select.form-select:focus,
+    textarea.form-control:focus,
+    input.form-control:focus {
+      background-color: #fff;
+      border-color: #86b7fe;
+      box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+      color: #212529;
+    }
+
+    button.btn-primary {
+      background-color: #0d6efd;
+      border-color: #0d6efd;
+    }
+
+    button.btn-primary:hover {
+      background-color: #0b5ed7;
+      border-color: #0a58ca;
+    }
+
+    #status {
+      color: #6c757d;
+    }
+
+    /* Dark mode styles */
+    body.dark-mode {
+      background-color: #121212 !important;
+      color: #e0e0e0 !important;
+    }
+
+    body.dark-mode .card {
+      background-color: #1e1e1e !important;
+      border-color: #333 !important;
+    }
+
+    body.dark-mode .form-label,
+    body.dark-mode label {
+      color: #ddd !important;
+    }
+
+    body.dark-mode textarea.form-control,
+    body.dark-mode input.form-control,
+    body.dark-mode select.form-select,
+    body.dark-mode input.form-range {
+      background-color: #2c2c2c !important;
+      color: #eee !important;
+      border: 1px solid #444 !important;
+    }
+
+    body.dark-mode input.form-range:focus,
+    body.dark-mode select.form-select:focus,
+    body.dark-mode textarea.form-control:focus,
+    body.dark-mode input.form-control:focus {
+      background-color: #2c2c2c !important;
+      border-color: #66afe9 !important;
+      box-shadow: 0 0 0 0.25rem rgba(102, 175, 233, 0.5);
+      color: #eee !important;
+    }
+
+    body.dark-mode button.btn-primary {
+      background-color: #2563eb !important;
+      border-color: #2563eb !important;
+    }
+
+    body.dark-mode button.btn-primary:hover {
+      background-color: #1e40af !important;
+      border-color: #1e40af !important;
+    }
+
+    body.dark-mode #status {
+      color: #aaa !important;
+    }
+
+    body.dark-mode #speed-value {
+      color: #eee !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container py-5">
+    <div class="row justify-content-center mb-4">
+      <div class="col-lg-8 col-md-10 d-flex justify-content-between align-items-center">
+        <h2 class="mb-0">Offline Text to Audio</h2>
+
+        <!-- Dark/Light mode toggle -->
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="darkModeToggle" aria-label="Toggle dark mode" />
+          <label class="form-check-label" for="darkModeToggle">Dark Mode</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-md-10">
+        <div class="card shadow-lg">
+          <div class="card-body">
+
+            <div class="mb-3">
+              <label for="text" class="form-label">Enter Text</label>
+              <textarea id="text" class="form-control" rows="6" placeholder="Enter text here..."></textarea>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="voice" class="form-label">Voice</label>
+                <select id="voice" class="form-select">
+                  <option value="female" selected>Female</option>
+                  <option value="male">Male</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label for="speed" class="form-label">Speed</label>
+                <div class="d-flex align-items-center">
+                  <input type="range" id="speed" class="form-range me-3" min="50" max="300" value="150" />
+                  <span id="speed-value">150%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="filename" class="form-label">Filename</label>
+              <input type="text" id="filename" class="form-control" placeholder="Enter filename (without extension)" />
+            </div>
+
+            <!-- Save and Clear Buttons -->
+            <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+              <button onclick="convert()" class="btn btn-primary btn-lg">
+                Save Audio
+              </button>
+              <button onclick="clearForm()" class="btn btn-secondary btn-lg">
+                Clear
+              </button>
+            </div>
+
+            <p id="status" class="mt-3 text-center text-muted"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="bs.min.js"></script>
+
+  <script>
+    const speedSlider = document.getElementById("speed");
+    const speedValue = document.getElementById("speed-value");
+    const darkModeToggle = document.getElementById("darkModeToggle");
+
+    speedSlider.oninput = () => {
+      speedValue.textContent = speedSlider.value + '%';
+    };
+
+    function loadTheme() {
+      const savedMode = localStorage.getItem("theme");
+      if (savedMode === "dark") {
+        document.body.classList.add("dark-mode");
+        darkModeToggle.checked = true;
+      } else if (savedMode === "light") {
+        document.body.classList.remove("dark-mode");
+        darkModeToggle.checked = false;
+      } else {
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.body.classList.add("dark-mode");
+          darkModeToggle.checked = true;
+        } else {
+          document.body.classList.remove("dark-mode");
+          darkModeToggle.checked = false;
+        }
+      }
+    }
+
+    darkModeToggle.addEventListener("change", () => {
+      if (darkModeToggle.checked) {
+        document.body.classList.add("dark-mode");
+        localStorage.setItem("theme", "dark");
+      } else {
+        document.body.classList.remove("dark-mode");
+        localStorage.setItem("theme", "light");
+      }
+    });
+
+    loadTheme();
+
+    async function convert() {
+      const text = document.getElementById("text").value.trim();
+      const filename = document.getElementById("filename").value.trim();
+      const speed = parseInt(speedSlider.value);
+      const voice = document.getElementById("voice").value;
+
+      if (!text) {
+        alert("Please enter some text.");
+        return;
+      }
+      if (!filename) {
+        alert("Please enter a filename.");
+        return;
+      }
+
+      document.getElementById("status").textContent = "Saving audio...";
+
+      const result = await window.pywebview.api.text_to_audio(
+        text,
+        filename,
+        speed,
+        voice
+      );
+      document.getElementById("status").textContent = result;
+    }
+
+    function clearForm() {
+      document.getElementById("text").value = "";
+      document.getElementById("filename").value = "";
+      document.getElementById("speed").value = 150;
+      document.getElementById("speed-value").textContent = "150%";
+      document.getElementById("voice").value = "female";
+      document.getElementById("status").textContent = "";
+    }
+  </script>
+</body>
+
+</html>

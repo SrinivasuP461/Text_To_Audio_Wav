@@ -1,0 +1,53 @@
+Certainly! Here's how to correctly write the PyInstaller command in **both Windows CMD** and **PowerShell** using line continuation, plus a single-line version for convenience.
+
+---
+
+### ✅ Option 1: Windows CMD (use `^` for line continuation)
+
+```cmd
+pyinstaller --onefile --windowed --icon=spaceship.ico ^
+  --add-data "cgui.html;." ^
+  --add-data "bs.css;." ^
+  --add-data "bs.js;." ^
+  --name text_to_wav main.py
+```
+
+> ⚠️ Important: Each line must end with `^` **with no trailing spaces after it**, or CMD will throw a syntax error.
+
+---
+
+### ✅ Option 2: PowerShell (use `\` for line continuation)
+
+```powershell
+pyinstaller --onefile --windowed --icon=spaceship.ico `
+  --add-data "cgui.html;." `
+  --add-data "bs.css;." `
+  --add-data "bs.js;." `
+  --name text_to_wav main.py
+```
+
+> In PowerShell, the backtick <code>\`</code> (not a backslash!) is used for line continuation. It must be at the **end of the line**, no spaces after it.
+
+---
+
+### ✅ Option 3: Single-line (works in both CMD and PowerShell)
+
+```bash
+pyinstaller --onefile --windowed --icon=spaceship.ico --add-data "cgui.html;." --add-data "bs.css;." --add-data "bs.js;." --name text_to_wav main.py
+```
+
+---
+
+Let me know if you're using a different shell (e.g. Git Bash or WSL), as those use different syntax.
+
+
+
+pyinstaller --onefile --windowed --icon=spaceship.ico ^
+  --add-data "cgui.html;." ^
+  --add-data "bs.min.css;." ^
+  --add-data "bs.min.js;." ^
+  --name text_to_wav main.py
+
+
+
+  pyinstaller --onefile --windowed --icon=spaceship.ico --add-data "gui.html;." --add-data "bs.min.css;." --add-data "bs.min.js;." --name proj1 main.py

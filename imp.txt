@@ -1,0 +1,41 @@
+To run
+==================================
+USE CMD TERMINAL IN VS CODE
+==================================
+
+python main.py
+
+=================================
+USE CONVERT TO EXE
+=================================
+
+pyinstaller --onefile --windowed --icon=spaceship.ico --add-data "gui.html;." main.py
+
+pyinstaller --onefile --windowed --icon=spaceship.ico --add-data "gui.html;." --name proj1 main.py
+
+
+pyinstaller --onefile --windowed --icon=spaceship.ico --add-data "cgui.html;." --name text_to_wav main.py
+
+=================================
+INFO 
+=================================
+
+| **Component**             | **Type**            | **Explanation**                                                                                                                     |
+| ------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `pyinstaller`             | Command             | Launches PyInstaller, a tool that packages Python applications into standalone executables.                                         |
+| `--onefile`               | Option (Build mode) | Packages everything into **a single `.exe` file**. Without this, PyInstaller creates a folder with many dependent files.            |
+| `--windowed`              | Option (App type)   | Prevents a terminal/console window from opening when the program runs. Used for **GUI apps** (e.g., Tkinter, PyQt, etc.).           |
+| `--icon=spaceship.ico`    | Option (UI/Icon)    | Sets the icon of the generated executable to `spaceship.ico`. Must be a valid `.ico` file (typically for Windows).                  |
+| `--add-data "gui.html;."` | Option (Extra data) | Tells PyInstaller to include an additional file, `gui.html`, and copy it into the **same folder** as the executable in the package. |
+|     `gui.html`            | Data file (source)  | The file to be included in the build.                                                                                               |
+|     `.`                   | Destination path    | The relative path (inside the bundled app) where `gui.html` will be placed. Here, `.` means "same directory as executable."         |
+| `--name proj1`            | Option (Output)     | Sets the name of the output executable to `proj1`. The final file will be `proj1.exe` on Windows, or just `proj1` on Linux/macOS.   |
+| `main.py`                 | Input file          | The **main script** of your Python program. This is the entry point PyInstaller will start executing from in the packaged app.      |
+
+
+| Platform        | `--add-data` syntax  |
+| --------------- | -------------------- |
+| **Windows**     | `source;destination` |
+| **Linux/macOS** | `source:destination` |
+
+

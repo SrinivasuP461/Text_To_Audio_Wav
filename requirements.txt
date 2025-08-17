@@ -1,0 +1,14 @@
+pip install pyinstaller
+pip install pywebview
+pip install pyttsx3
+
+
+
+===========================================================================
+CONVERT TO EXE FILE , USE CMD TERMINAL in vs code
+===========================================================================
+
+pyinstaller --onefile --windowed --icon=spaceship.ico --add-data "gui.html;." --add-data "bs.min.css;." --add-data "bs.min.js;." --name proj1 main.py
+
+
+==========================================================================
